@@ -1,0 +1,13 @@
+Source: apache-waf-feeds
+Section: web
+Priority: optional
+Maintainer: Rumen Damyanov <contact@rumenx.com>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.21~)
+Standards-Version: 4.6.0
+Homepage: https://github.com/RumenDamyanov/apache-waf-feeds
+
+Package: apache-waf-feeds
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: apache-waf-feeds service
+ Apache WAF ecosystem service. See project README for details.

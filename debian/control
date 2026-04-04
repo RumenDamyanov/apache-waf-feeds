@@ -1,0 +1,15 @@
+Source: apache-waf-feeds
+Section: web
+Priority: optional
+Maintainer: Rumen Damyanov <contact@rumenx.com>
+Build-Depends: debhelper-compat (= 13), golang-go (>= 2:1.21~)
+Standards-Version: 4.5.0
+Homepage: https://github.com/RumenDamyanov/apache-waf-feeds
+
+Package: apache-waf-feeds
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Automatic threat feed updater for apache-waf
+ Downloads IP threat feeds on a configurable schedule and updates
+ apache-waf list files. Supports multiple feed sources, cron
+ scheduling, content validation, and atomic file writes.
