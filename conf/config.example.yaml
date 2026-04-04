@@ -1,0 +1,22 @@
+# apache-waf-feeds configuration
+#
+# Feed sources to download
+feeds:
+  - name: tor-exits
+    url: "https://check.torproject.org/torbulkexitlist"
+    output: /etc/apache2/waf/tor-exits.txt
+    schedule: "0 */1 * * *"  # Every hour
+
+  - name: abuse-ch-feodo
+    url: "https://feodotracker.abuse.ch/downloads/ipblocklist.txt"
+    output: /etc/apache2/waf/feodo-botnet.txt
+    schedule: "0 */6 * * *"  # Every 6 hours
+
+# Apache reload command
+reload_command: "apachectl graceful"
+
+# Health check server
+health_listen: ":8081"
+
+# Logging
+log_level: info

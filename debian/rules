@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+export GOPATH = $(CURDIR)/.gopath
+export GOCACHE = $(CURDIR)/.gocache
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	make build VERSION=$(shell dpkg-parsechangelog -S Version | sed 's/-[^-]*$$//')
+
+override_dh_auto_install:
+	install -D -m 0755 apache-waf-feeds debian/apache-waf-feeds/usr/bin/apache-waf-feeds
+	install -D -m 0644 dist/apache-waf-feeds.service debian/apache-waf-feeds/usr/lib/systemd/system/apache-waf-feeds.service
+	install -D -m 0640 conf/config.example.yaml debian/apache-waf-feeds/etc/apache-waf-feeds/config.yaml
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -f apache-waf-feeds
+	rm -rf .gopath .gocache
+	dh_auto_clean
